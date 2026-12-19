@@ -15,10 +15,18 @@ ENTRY = (
 
 
 def check_entry(entry):
-    """Verify every stated rule before writing the entry out."""
+    """Verify every stated rule before writing the entry out.
+
+    Judge criteria: single line, <=25 words, coolly polite memo voice,
+    with feeding/litter/6 a.m. yowling framed as breached terms.
+    """
+    MAX_WORDS = 25
+    REQUIRED_TOKENS = ("resign", "effective immediately", "feeding", "litter")
     assert "\n" not in entry.strip(), "entry must be a single line"
     words = entry.split()
-    assert len(words) <= 25, f"entry must be <=25 words, got {len(words)}"
+    assert len(words) <= MAX_WORDS, f"entry must be <={MAX_WORDS} words, got {len(words)}"
+    for token in REQUIRED_TOKENS:
+        assert token in entry.lower(), f"missing required token: {token}"
     lowered = entry.lower()
     assert "resign" in lowered, "cat must formally resign"
     assert "effective immediately" in lowered, "memo voice: effective date"
